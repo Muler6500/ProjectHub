@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dodawane projektów</title>
+</head>
+<body>
+    <h1 class="naglowek">
+        Dodawanie Projektów
+    </h1>
+    <form class="formularz" method="post">
+
+        <input class="input"
+               name="title"
+               type="text"
+               placeholder="Wpisz tytuł projektu"
+        >
+        <input
+                class="input"
+                name="description"
+                type="text"
+                placeholder="Wpisz opis projektu"
+        >
+        <select name="status">
+            <option value="Planowany">Planowany</option>
+            <option value="Rozpoczęty">Rozpoczęty</option>
+            <option value="Zakończony">Zakończony</option>
+        </select>
+        <button
+                class="button">Zapisz
+        </button>
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p>
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</body>
+</html>

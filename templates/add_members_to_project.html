@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dodaj użytkownika</title>
+</head>
+<body>
+  <h1 class="naglowek">
+    Dodawanie do projektu
+  </h1>
+  <form class="formularz" method="post">
+    <input class="input" name="members" placeholder="Wpisz login użytkownika którego chcesz dodać" type="text">
+    <button>Dodaj</button>
+  </form>
+  <a class="link" href="{{ url_for('project', id=id) }}">Powrót</a>
+</body>
+</html>

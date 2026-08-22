@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Twój profil</title>
+</head>
+<body>
+    <h1 class="naglowek">
+        Witaj {{ user[1] }}
+    </h1>
+    <a class="link" href="{{ url_for('logout') }}">Wyloguj się</a>
+    <a class="link" href="{{ url_for('add_projects') }}">Dodaj projekt</a>
+    <a class="link" href="{{ url_for('projects') }}">Zobacz swoje projekty</a>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p>
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</body>
+</html>

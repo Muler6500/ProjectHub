@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Projekty</title>
+</head>
+<body>
+    <section class="sekcja">
+        <h2 class="naglowek">
+            Projekty, których jesteś właścicielem:
+        </h2>
+        {% if projects %}
+            {% for project in projects %}
+            <p>
+                Tytuł:
+                {{ project[1] }}
+            </p>
+            <p>
+                Status:
+                {{ project[3] }}
+            </p>
+            <p>
+                Twórca:
+                {{ user[1] }}
+            </p>
+            <p>
+                Dodano:
+                {{ project[5] }}
+            </p>
+            <a class="link" href="{{ url_for('project', id=project[0]) }}">Czytaj</a>
+            <a class="link" href="{{ url_for('edit_project_description', id=project[0]) }}">Edytuj</a>
+            <form method="post" class="formularz" action="{{ url_for('delete', id=project[0]) }}">
+                <button type="submit" class="button">Usuń projekt</button>
+            </form>
+            {% endfor %}
+        {% endif %}
+    </section>
+    <section class="sekcja">
+        <h2 class="naglowek">
+            Projekty do których należysz:
+        </h2>
+        {% if members_projects%}
+            {% for project_members in members_projects %}
+            <p>
+                Tytuł:
+                {{ project_members[1] }}
+            </p>
+            <p>
+                Status:
+                {{ project_members[3] }}
+            </p>
+            <p>
+                Twórca:
+                {{ project_members[4] }}
+            </p>
+            <p>
+                Dodano:
+                {{ project_members[5] }}
+            </p>
+            <a class="link" href="{{ url_for('project', id=project_members[0]) }}">Czytaj</a>
+            {% endfor %}
+        {% endif %}
+    </section>
+    <a class="link" href="{{ url_for('profile') }}">Powrót</a>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p>
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</body>
+</html>

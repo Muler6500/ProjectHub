@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Szczegóły zadania</title>
+</head>
+<body>
+
+    <h1 class="naglowek">
+        {{ task[1] }}
+    </h1>
+
+    <section class="sekcja">
+
+        <p>
+            Opis:
+            {{ task[2] }}
+        </p>
+
+        <p>
+            Status:
+            {{ task[3] }}
+        </p>
+
+        <p>
+            Priorytet:
+            {{ task[4] }}
+        </p>
+
+        <p>
+            Deadline:
+            {{ task[5] }}
+        </p>
+
+        <p>
+            Przypisany użytkownik:
+
+            {% if assigned_user %}
+                {{ assigned_user[1] }}
+            {% else %}
+                Brak
+            {% endif %}
+        </p>
+
+        <p>
+            Data utworzenia:
+            {{ task[8] }}
+        </p>
+
+    </section>
+
+    <hr>
+
+
+    <section class="sekcja">
+
+        <h2>
+            Komentarze
+        </h2>
+
+        {% if comments %}
+
+            {% for comment in comments %}
+
+                <div class="comment">
+
+                    <p>
+                        Autor:
+
+                        {% if comment_users[comment[0]] %}
+                            {{ comment_users[comment[0]][1] }}
+                        {% else %}
+                            Nieznany użytkownik
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        {{ comment[3] }}
+                    </p>
+
+                    <p>
+                        Dodano:
+                        {{ comment[4] }}
+                    </p>
+
+
+                    {% if comment[2] == current_user_id %}
+
+                        <a
+                            class="link"
+                            href="{{ url_for(
+                                'edit_comments',
+                                id=project[0],
+                                task_id=task[0],
+                                comment_id=comment[0]
+                            ) }}"
+                        >
+                            Edytuj komentarz
+                        </a>
+
+                        <form
+                            method="post"
+                            action="{{ url_for(
+                                'delete_comments',
+                                id=project[0],
+                                task_id=task[0],
+                                comment_id=comment[0]
+                            ) }}"
+                        >
+                            <button
+                                class="button"
+                                type="submit"
+                            >
+                                Usuń komentarz
+                            </button>
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+                <hr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>
+                Brak komentarzy.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <section class="sekcja">
+
+        <h2>
+            Dodaj komentarz
+        </h2>
+
+        <form
+            class="formularz"
+            method="post"
+            action="{{ url_for(
+                'add_comment_to_task',
+                id=project[0],
+                task_id=task[0]
+            ) }}"
+        >
+
+            <input
+                class="input"
+                type="text"
+                name="comment"
+                placeholder="Wpisz komentarz"
+            >
+
+            <button
+                class="button"
+                type="submit"
+            >
+                Dodaj komentarz
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <hr>
+
+    <a
+        class="link"
+        href="{{ url_for(
+            'get_every_task',
+            id=project[0]
+        ) }}"
+    >
+        Powrót do zadań
+    </a>
+
+</body>
+</html>

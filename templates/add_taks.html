@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Dodaj zadanie</title>
+</head>
+<body>
+
+    <h1 class="naglowek">
+        Dodawanie zadania
+    </h1>
+
+    <form class="formularz" method="post">
+
+        <input
+            class="input"
+            name="title"
+            type="text"
+            placeholder="Wpisz tytuł zadania"
+        >
+
+        <input
+            class="input"
+            name="description"
+            type="text"
+            placeholder="Wpisz opis zadania"
+        >
+
+        <select class="select" name="status">
+            <option class="option" value="Rozpoczęte">Rozpoczęte</option>
+            <option class="option" value="W trakcie">W trakcie</option>
+            <option class="option" value="Skończone">Skończone</option>
+        </select>
+
+        <select class="select" name="priority">
+            <option class="option" value="Mało istotny na ten moment">
+                Mało istotny
+            </option>
+
+            <option class="option" value="Drugorzędne">
+                Drugorzędne
+            </option>
+
+            <option class="option" value="Ważne">
+                Ważne
+            </option>
+        </select>
+
+        <input
+            class="input"
+            name="deadline"
+            type="date"
+        >
+
+        <input
+            class="input"
+            name="assigned_user_login"
+            type="text"
+            placeholder="Wpisz login użytkownika, któremu chcesz przypisać zadanie"
+        >
+
+        <button class="button" type="submit">
+            Dodaj zadanie
+        </button>
+
+    </form>
+
+    <a
+        class="link"
+        href="{{ url_for('project', id=project[0]) }}"
+    >
+        Powrót
+    </a>
+
+</body>
+</html>

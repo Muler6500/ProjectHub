@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Projekt</title>
+</head>
+<body>
+
+    <h1 class="naglowek">
+        {{ project[1] }}
+    </h1>
+
+    <p>
+        Opis:
+        {{ project[2] }}
+    </p>
+
+    <p>
+        Status:
+        {{ project[3] }}
+    </p>
+
+    <p>
+        Twórca:
+        {{ owner[1] }}
+    </p>
+
+    <p>
+        Dodano:
+        {{ project[5] }}
+    </p>
+
+    <a
+        class="link"
+        href="{{ url_for('your_task', id=project[0]) }}"
+    >
+        Moje zadania
+    </a>
+
+    <a
+        class="link"
+        href="{{ url_for('get_every_task', id=project[0]) }}"
+    >
+        Wszystkie zadania
+    </a>
+
+    <a
+        class="link"
+        href="{{ url_for('projects') }}"
+    >
+        Powrót
+    </a>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p>
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edycja</title>
+</head>
+<body>
+  <h1 class="naglowek">
+    Edytuj
+  </h1>
+  <form class="formularz" method="post">
+    <input class="input" type="text" placeholder="Wpisz to co chcesz zapisać" name="description" value="{{ project[2] }}">
+      <button>
+          Zapisz
+      </button>
+  </form>
+    <a class="link" href="{{ url_for('projects') }}">Powrót</a>
+</body>
+</html>

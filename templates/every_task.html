@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Zadania</title>
+</head>
+<body>
+
+    <h1 class="naglowek">
+        Zadania projektu
+    </h1>
+
+    {% if tasks %}
+
+        {% for task in tasks %}
+
+            <section class="sekcja">
+
+                <p>
+                    Tytuł:
+                    {{ task[1] }}
+                </p>
+
+                <p>
+                    Status:
+                    {{ task[3] }}
+                </p>
+
+                <p>
+                    Priorytet:
+                    {{ task[4] }}
+                </p>
+
+                <p>
+                    Deadline:
+                    {{ task[5] }}
+                </p>
+
+                <p>
+                    Przypisany użytkownik:
+
+                    {% if task_users[task[0]] %}
+                        {{ task_users[task[0]][1] }}
+                    {% else %}
+                        Brak użytkownika
+                    {% endif %}
+                </p>
+
+                <p>
+                    Stworzone:
+                    {{ task[8] }}
+                </p>
+
+                <a
+                    class="link"
+                    href="{{ url_for(
+                        'task_detail',
+                        id=project[0],
+                        task_id=task[0]
+                    ) }}"
+                >
+                    Zobacz zadanie
+                </a>
+
+                <a
+                    class="link"
+                    href="{{ url_for(
+                        'edit_tasks',
+                        id=project[0],
+                        task_id=task[0]
+                    ) }}"
+                >
+                    Edytuj
+                </a>
+
+                <form
+                    method="post"
+                    class="formularz"
+                    action="{{ url_for(
+                        'delete_your_task',
+                        id=project[0],
+                        task_id=task[0]
+                    ) }}"
+                >
+                    <button
+                        class="button"
+                        type="submit"
+                    >
+                        Usuń
+                    </button>
+                </form>
+
+            </section>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>
+            Brak zadań w tym projekcie.
+        </p>
+
+    {% endif %}
+
+    <a
+        class="link"
+        href="{{ url_for('project', id=project[0]) }}"
+    >
+        Powrót
+    </a>
+
+</body>
+</html>

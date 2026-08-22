@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Logowanie</title>
+</head>
+<body>
+    <h1 class="naglowek">
+        Zaloguj się
+    </h1>
+    <form class="formularz" method="post">
+        <input class="input" name="login" placeholder="Wpisz login" type="text">
+        <input class="input" name="password" placeholder="Wpisz hasło" type="password">
+        <button>
+            Zaloguj się
+        </button>
+    </form>
+    <a class="link" href="{{ url_for('register') }}">register</a>
+    <a class="link" href="{{ url_for('index') }}">powrót</a>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+            {% for message in messages %}
+                <p>
+                    {{ message }}
+                </p>
+            {% endfor %}
+    {% endif %}
+    {% endwith %}
+</body>
+</html>

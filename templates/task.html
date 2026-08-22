@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Moje zadania</title>
+</head>
+<body>
+
+    <h1 class="naglowek">
+        Moje zadania
+    </h1>
+
+    {% if tasks %}
+
+        {% for task in tasks %}
+
+            <section class="sekcja">
+
+                <p>
+                    Tytuł:
+                    {{ task[1] }}
+                </p>
+
+                <p>
+                    Opis:
+                    {{ task[2] }}
+                </p>
+
+                <p>
+                    Status:
+                    {{ task[3] }}
+                </p>
+
+                <p>
+                    Priorytet:
+                    {{ task[4] }}
+                </p>
+
+                <p>
+                    Deadline:
+                    {{ task[5] }}
+                </p>
+
+                <p>
+                    Data utworzenia:
+                    {{ task[8] }}
+                </p>
+
+                <a
+                    class="link"
+                    href="{{ url_for(
+                        'task_detail',
+                        id=project[0],
+                        task_id=task[0]
+                    ) }}"
+                >
+                    Zobacz zadanie
+                </a>
+
+            </section>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>
+            Nie masz żadnych zadań w tym projekcie.
+        </p>
+
+    {% endif %}
+
+    <a
+        class="link"
+        href="{{ url_for('project', id=project[0]) }}"
+    >
+        Powrót
+    </a>
+
+</body>
+</html>

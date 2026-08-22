@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Projekt</title>
+</head>
+<body>
+
+    <section class="sekcja">
+        <h1 class="naglowek">
+            {{ project[1] }}
+        </h1>
+
+        <p>
+            Opis:
+            {{ project[2] }}
+        </p>
+
+        <p>
+            Status:
+            {{ project[3] }}
+        </p>
+
+        <p>
+            Twórca:
+            {{ owner[1] }}
+        </p>
+
+        <p>
+            Dodano:
+            {{ project[5] }}
+        </p>
+    </section>
+
+    <hr>
+
+    <section class="sekcja">
+        <h2>
+            Członkowie projektu
+        </h2>
+
+        {% if members %}
+            {% for member in members %}
+
+                <div class="member">
+                    <p>
+                        {{ member[1] }}
+                    </p>
+
+                    <form
+                        method="post"
+                        action="{{ url_for(
+                            'delete_member',
+                            id=project[0],
+                            member_id=member[0]
+                        ) }}"
+                    >
+                        <button type="submit" class="button">
+                            Usuń członka
+                        </button>
+                    </form>
+                </div>
+
+            {% endfor %}
+        {% else %}
+            <p>
+                Brak członków projektu.
+            </p>
+        {% endif %}
+
+        <a
+            class="link"
+            href="{{ url_for('add_members', id=project[0]) }}"
+        >
+            Dodaj użytkownika
+        </a>
+    </section>
+
+    <hr>
+
+    <section class="sekcja">
+        <h2>
+            Zadania
+        </h2>
+
+        <a
+            class="link"
+            href="{{ url_for('add_task_to_project', id=project[0]) }}"
+        >
+            Dodaj zadanie
+        </a>
+
+        <a
+            class="link"
+            href="{{ url_for('get_every_task', id=project[0]) }}"
+        >
+            Zobacz wszystkie zadania
+        </a>
+    </section>
+
+    <hr>
+
+    <section class="sekcja">
+        <h2>
+            Zarządzanie projektem
+        </h2>
+
+        <a
+            class="link"
+            href="{{ url_for(
+                'edit_project_description',
+                id=project[0]
+            ) }}"
+        >
+            Edytuj opis
+        </a>
+
+        <form
+            method="post"
+            class="formularz"
+            action="{{ url_for('delete', id=project[0]) }}"
+        >
+            <button type="submit" class="button">
+                Usuń projekt
+            </button>
+        </form>
+    </section>
+
+    <hr>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p>
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <a
+        class="link"
+        href="{{ url_for('projects') }}"
+    >
+        Powrót
+    </a>
+</body>
+</html>

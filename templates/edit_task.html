@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Edycja zadania</title>
+</head>
+<body>
+
+    <h1 class="naglowek">
+        Edytuj zadanie
+    </h1>
+
+    <form class="formularz" method="post">
+
+        <input
+            class="input"
+            name="title"
+            type="text"
+            value="{{ task[1] }}"
+            placeholder="Wpisz tytuł zadania"
+        >
+
+        <input
+            class="input"
+            name="description"
+            type="text"
+            value="{{ task[2] }}"
+            placeholder="Wpisz opis zadania"
+        >
+
+        <select class="select" name="status">
+            <option class="option" value="Rozpoczęte">Rozpoczęte</option>
+            <option class="option" value="W trakcie">W trakcie</option>
+            <option class="option" value="Skończone">Skończone</option>
+        </select>
+
+        <select class="select" name="priority">
+            <option class="option" value="Mało istotny na ten moment">
+                Mało istotny
+            </option>
+
+            <option class="option" value="drógo rzędna">
+                Drógo rzędna
+            </option>
+
+            <option class="option" value="Ważne">
+                Ważne
+            </option>
+        </select>
+
+        <input
+            class="input"
+            name="deadline"
+            type="date"
+            value="{{ task[5] }}"
+        >
+
+        <input
+            class="input"
+            name="assigned_user_login"
+            type="text"
+            value="{{ user[1] }}"
+            placeholder="Wpisz login użytkownika"
+        >
+
+        <button class="button" type="submit">
+            Zapisz
+        </button>
+
+    </form>
+
+    <a
+        class="link"
+        href="{{ url_for(
+            'task_detail',
+            id=project[0],
+            task_id=task[0]
+        ) }}"
+    >
+        Powrót
+    </a>
+
+</body>
+</html>
